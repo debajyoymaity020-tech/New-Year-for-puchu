@@ -1,0 +1,52 @@
+<!doctype html><html lang="bn-Latn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy New Year, Nandini</title><meta name="claude:search" content="A New Year 2027 greeting page for Nandini with photos, a swipeable gallery, fireworks and a surprise message.">
+<link href="https://fonts.googleapis.com/css2?family=Galada&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+<style>
+#msg h2{animation:pop 1s ease both,beat 1.3s ease-in-out 1s infinite}
+@keyframes pop{from{opacity:0;transform:scale(.2) rotate(-12deg)}to{opacity:1;transform:none}}
+@keyframes beat{0%,40%,100%{transform:scale(1);text-shadow:0 0 8px #ff4d7d}20%{transform:scale(1.15);text-shadow:0 0 28px #ff4d7d}}
+#msg p{animation:pop 1s ease .6s both}
+@media(prefers-reduced-motion:reduce){#msg *{animation:none!important}}
+:root{color-scheme:dark;--bg:#160b1f;--wine:#6d1830;--gold:#ffd27a;--ink:#fff3e4;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:1.05rem/1.7 Nunito,sans-serif;text-align:center;overflow-x:hidden}
+h1,h2{font-family:Galada,cursive;font-weight:400;color:var(--gold);line-height:1.25}
+h1{font-size:clamp(2.6rem,9vw,5rem)}h2{font-size:clamp(2rem,6vw,3rem);margin-bottom:20px}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+header{display:flex;flex-wrap:wrap;gap:40px;align-items:center;justify-content:center;min-height:100svh;padding:30px 20px}
+header>div{max-width:480px}
+header img{width:min(380px,85vw);aspect-ratio:3/4;object-fit:cover;border-radius:200px 200px 16px 16px;border:3px solid var(--gold);box-shadow:0 0 60px #ffd27a55}
+section{padding:60px 16px;max-width:620px;margin:auto}
+#slides{display:flex;overflow-x:auto;scrollbar-width:none;cursor:grab}
+figure{flex:0 0 82%;margin-right:14px}
+figure img{width:100%;height:min(70svh,640px);object-fit:contain;background:#0d0613;border-radius:18px}
+figcaption{color:var(--gold);padding-top:8px}
+button{font:700 1.05rem Nunito,sans-serif;background:var(--wine);color:var(--ink);border:2px solid var(--gold);border-radius:40px;padding:12px 28px;margin:16px 6px 0;cursor:pointer}
+#msg{display:none;margin-top:26px}#msg.on{display:block}
+</style></head><body><canvas></canvas>
+<header><img data-aos="zoom-in" src="images/n1.JPG" alt="Nandini"><div data-aos="fade-up"><h1>Happy New Year 2027, Nandini</h1><p>Ei Kuchu Puchu, ami Bubu. Notun bochorer prothom wish ta tomar jonyo, karon amar mone prothom naam ta tomar.</p><button onclick="document.getElementById('g').scrollIntoView({behavior:'smooth'})">Tomar chhobi dekho</button></div></header>
+<section id="g" data-aos="fade-up"><h2>Tumi, nana range</h2><div id="slides"><figure><img src="images/n5.JPG" alt="Nandini"><figcaption>Saree te tomar hasi, puro din bhalo kore dey</figcaption></figure><figure><img src="images/n4.JPG" alt="Nandini"><figcaption>Krishner pashe mishti ekta muhurto</figcaption></figure><figure><img src="images/only you.JPG" alt="Nandini"><figcaption>Nil saree, sonali hasi</figcaption></figure><figure><img src="images/n6.JPG" alt="Nandini"><figcaption>Ei lajuk bhab ta khub cute</figcaption></figure><figure><img src="images/n3.JPG" alt="Nandini"><figcaption>Ma Durga r samne shanto tumi</figcaption></figure><figure><img src="images/n2.PNG" alt="Nandini"><figcaption>Ektu beshi filmy hoye gelo, jani</figcaption></figure></div></section>
+<section data-aos="zoom-in-up"><h2>Kuchu Puchu,</h2><p>Tumi hasle amar sadharon din tao utsob hoye jay. Ami khub guchiye kotha bolte pari na, tai moner kotha gulo ei pata-y sajiye rakhlam. Ar chap nio na, er bodole tomake kichu bolte hobe na.</p><button onclick="boom()">Surprise ta kholo</button><div id="msg"><h2>I love you ❤️</h2><p>Only you.<br>Till my last breath, only you.</p><p>Shubho Noboborsho, Nandini. 2027 tomar jonyo onek anondo niye asuk. Tomar Bubu.</p></div></section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script>
+if(window.AOS)AOS.init({duration:1000,once:true});else document.querySelectorAll("[data-aos]").forEach(e=>e.removeAttribute("data-aos"));
+const S=document.getElementById('slides');
+// auto scroll, haat diye o scroll kora jay
+S.innerHTML+=S.innerHTML;
+let pos=0,hold=false,t,drag=null;
+const stop=()=>{hold=true;clearTimeout(t)},start=()=>{clearTimeout(t);t=setTimeout(()=>{pos=S.scrollLeft;hold=false},1500)};
+S.onpointerdown=e=>{stop();if(e.pointerType==='mouse'){e.preventDefault();drag=e.clientX}};
+onpointermove=e=>{if(drag!==null){S.scrollLeft-=e.clientX-drag;drag=e.clientX}};
+onpointerup=onpointercancel=()=>{drag=null;start()};
+S.ontouchstart=stop;S.ontouchend=S.ontouchcancel=start;
+S.onwheel=()=>{stop();start()};
+(function run(){const half=S.scrollWidth/2;if(!hold&&half){pos=(pos+.7)%half;S.scrollLeft=pos}requestAnimationFrame(run)})();
+const c=document.querySelector('canvas'),x=c.getContext('2d');let P=[];
+function size(){c.width=innerWidth;c.height=innerHeight}size();onresize=size;
+function fire(a,b){const h=Math.random()*360;for(let i=0;i<60;i++){const t=Math.random()*6.28,v=Math.random()*4+1;P.push({x:a,y:b,u:Math.cos(t)*v,v:Math.sin(t)*v,l:80,h})}}
+const rf=()=>fire(Math.random()*c.width,Math.random()*c.height*.5);
+function boom(){document.getElementById('msg').classList.add('on');for(let i=0;i<8;i++)setTimeout(rf,i*250)}
+(function loop(){x.clearRect(0,0,c.width,c.height);P=P.filter(p=>--p.l>0);for(const p of P){p.x+=p.u;p.y+=p.v;p.v+=.04;x.fillStyle=`hsla(${p.h},100%,70%,${p.l/80})`;x.fillRect(p.x,p.y,3,3)}requestAnimationFrame(loop)})();
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){rf();setInterval(rf,1800)}
+</script></body></html>

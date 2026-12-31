@@ -12,22 +12,33 @@
 *{box-sizing:border-box;margin:0}
 body{background:var(--bg);color:var(--ink);font:1.05rem/1.7 Nunito,sans-serif;text-align:center;overflow-x:hidden}
 h1,h2{font-family:Galada,cursive;font-weight:400;color:var(--gold);line-height:1.25}
-h1{font-size:clamp(2.6rem,9vw,5rem)}h2{font-size:clamp(2rem,6vw,3rem);margin-bottom:20px}
-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
-header{display:flex;flex-wrap:wrap;gap:40px;align-items:center;justify-content:center;min-height:100svh;padding:30px 20px}
-header>div{max-width:480px}
-header img{width:min(380px,85vw);aspect-ratio:3/4;object-fit:cover;border-radius:200px 200px 16px 16px;border:3px solid var(--gold);box-shadow:0 0 60px #ffd27a55}
+h1{font-size:2.6rem}h2{font-size:2rem;margin-bottom:20px}
+canvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:5}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;min-height:100vh;padding:30px 20px}
+header>div{max-width:480px;margin:20px}
+header img{width:85vw;max-width:380px;height:113vw;max-height:507px;margin:20px;object-fit:cover;border-radius:200px 200px 16px 16px;border:3px solid var(--gold);box-shadow:0 0 60px #ffd27a55}
 section{padding:60px 16px;max-width:620px;margin:auto}
 #slides{display:flex;overflow-x:auto;scrollbar-width:none;cursor:grab}
 figure{flex:0 0 82%;margin-right:14px}
-figure img{width:100%;height:min(70svh,640px);object-fit:contain;background:#0d0613;border-radius:18px}
+figure img{width:100%;height:70vh;max-height:640px;object-fit:contain;background:#0d0613;border-radius:18px}
 figcaption{color:var(--gold);padding-top:8px}
 button{font:700 1.05rem Nunito,sans-serif;background:var(--wine);color:var(--ink);border:2px solid var(--gold);border-radius:40px;padding:12px 28px;margin:16px 6px 0;cursor:pointer}
 #msg{display:none;margin-top:26px}#msg.on{display:block}
+#gift{display:block;margin:24px auto 0;font-size:1.05rem;border-radius:20px;padding:18px 28px}
+#gift span{display:block;font-size:5rem;line-height:1.2;animation:shake 1.6s ease-in-out infinite;filter:drop-shadow(0 0 18px #ffd27a)}
+@keyframes shake{0%,55%,100%{transform:none}60%,70%,80%{transform:rotate(-14deg) scale(1.1)}65%,75%,85%{transform:rotate(14deg) scale(1.1)}}
+.h{position:fixed;top:-8vh;z-index:9;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(115vh) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#gift span{animation:none}}
+#slides::-webkit-scrollbar{display:none}
+@media(min-width:700px){h1{font-size:4.5rem}h2{font-size:3rem}}
+.w{font:2rem Galada,cursive;color:#ff9dbb;text-shadow:0 0 10px #000;white-space:nowrap}
+.h.w{animation-name:rise;top:100%}
+@keyframes rise{from{transform:translateY(0)}to{transform:translateY(-115vh)}}
 </style></head><body><canvas></canvas>
 <header><img data-aos="zoom-in" src="images/n1.JPG" alt="Nandini"><div data-aos="fade-up"><h1>Happy New Year 2027, Nandini</h1><p>Ei Kuchu Puchu, ami Bubu. Notun bochorer prothom wish ta tomar jonyo, karon amar mone prothom naam ta tomar.</p><button onclick="document.getElementById('g').scrollIntoView({behavior:'smooth'})">Tomar chhobi dekho</button></div></header>
 <section id="g" data-aos="fade-up"><h2>Tumi, nana range</h2><div id="slides"><figure><img src="images/n5.JPG" alt="Nandini"><figcaption>Saree te tomar hasi, puro din bhalo kore dey</figcaption></figure><figure><img src="images/n4.JPG" alt="Nandini"><figcaption>Krishner pashe mishti ekta muhurto</figcaption></figure><figure><img src="images/only you.JPG" alt="Nandini"><figcaption>Nil saree, sonali hasi</figcaption></figure><figure><img src="images/n6.JPG" alt="Nandini"><figcaption>Ei lajuk bhab ta khub cute</figcaption></figure><figure><img src="images/n3.JPG" alt="Nandini"><figcaption>Ma Durga r samne shanto tumi</figcaption></figure><figure><img src="images/n2.PNG" alt="Nandini"><figcaption>Ektu beshi filmy hoye gelo, jani</figcaption></figure></div></section>
-<section data-aos="zoom-in-up"><h2>Kuchu Puchu,</h2><p>Tumi hasle amar sadharon din tao utsob hoye jay. Ami khub guchiye kotha bolte pari na, tai moner kotha gulo ei pata-y sajiye rakhlam. Ar chap nio na, er bodole tomake kichu bolte hobe na.</p><button onclick="boom()">Surprise ta kholo</button><div id="msg"><h2>I love you ❤️</h2><p>Only you.<br>Till my last breath, only you.</p><p>Shubho Noboborsho, Nandini. 2027 tomar jonyo onek anondo niye asuk. Tomar Bubu.</p></div></section>
+<section data-aos="zoom-in-up"><h2>Kuchu Puchu,</h2><p>Tumi hasle amar sadharon din tao utsob hoye jay. Ami khub guchiye kotha bolte pari na, tai moner kotha gulo ei pata-y sajiye rakhlam. Ar chap nio na, er bodole tomake kichu bolte hobe na.</p><button id="gift" onclick="boom()"><span>🎁</span>Surprise ta kholo</button><div id="msg"><h2>I love you ❤️</h2><p>Only you.<br>Till my last breath, only you.</p><p>Shubho Noboborsho, Nandini. 2027 tomar jonyo onek anondo niye asuk. Tomar Bubu.</p></div></section>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
 <script>
 if(window.AOS)AOS.init({duration:1000,once:true});else document.querySelectorAll("[data-aos]").forEach(e=>e.removeAttribute("data-aos"));
@@ -49,4 +60,17 @@ const rf=()=>fire(Math.random()*c.width,Math.random()*c.height*.5);
 function boom(){document.getElementById('msg').classList.add('on');for(let i=0;i<8;i++)setTimeout(rf,i*250)}
 (function loop(){x.clearRect(0,0,c.width,c.height);P=P.filter(p=>--p.l>0);for(const p of P){p.x+=p.u;p.y+=p.v;p.v+=.04;x.fillStyle=`hsla(${p.h},100%,70%,${p.l/80})`;x.fillRect(p.x,p.y,3,3)}requestAnimationFrame(loop)})();
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches){rf();setInterval(rf,1800)}
+</script><script>
+const openGift=boom;
+boom=function(){document.getElementById('gift').style.display='none';openGift();
+const icons=['❤️','😘','😍'];
+setInterval(()=>{if(document.hidden)return;const e=document.createElement('span');e.className='h';
+e.textContent=icons[Math.floor(Math.random()*icons.length)];
+e.style.cssText=`left:${Math.random()*92}vw;font-size:${16+Math.random()*24}px;animation-duration:${3+Math.random()*3}s`;
+e.onanimationend=()=>e.remove();document.body.append(e)},150);
+const words=['Kuchu Puchu❤️','Bubu😘'];let k=0;
+setInterval(()=>{if(document.hidden)return;const w=document.createElement('span');w.className='h w';
+w.textContent=words[k++%2];
+w.style.cssText=`left:${3+Math.random()*30}vw;animation-duration:6s`;
+w.onanimationend=()=>w.remove();document.body.append(w)},1800)};
 </script></body></html>
